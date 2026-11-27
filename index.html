@@ -1,128 +1,256 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101116">
-<title>MySpace — Мой кабинет</title>
+<meta name="theme-color" content="#101018">
+<title>MySpace — Personal Space</title>
 
 <style>
+:root {
+  --bg: #101018;
+  --panel: #191923;
+  --panel2: #20202c;
+  --border: #30303e;
+  --text: #f5f3fa;
+  --muted: #9291a3;
+  --purple: #a78bfa;
+  --purple2: #8056e8;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-  background: #101116;
-  color: #f3f3f7;
-  font-family: Arial, sans-serif;
-  padding: 24px 18px;
+  background:
+    radial-gradient(ellipse at 85% 0%, #30204b 0%, transparent 36%),
+    var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  padding: 24px 18px 110px;
 }
 
 .container {
-  max-width: 650px;
+  width: 100%;
+  max-width: 720px;
   margin: auto;
 }
 
-header {
-  margin-bottom: 30px;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 38px;
 }
 
-.logo {
-  color: #a78bfa;
-  font-size: 25px;
-  font-weight: bold;
-  margin-bottom: 25px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #c4a8ff, #7548d8);
+  color: white;
+  font-size: 23px;
+  box-shadow: 0 5px 25px #9066ed55;
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--purple);
+  font-size: 18px;
 }
 
 .date {
-  color: #92929e;
-  font-size: 14px;
-  margin-bottom: 12px;
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 13px;
+  text-transform: capitalize;
 }
 
 h1 {
-  font-size: 27px;
-  margin-bottom: 8px;
+  font-size: clamp(27px, 7vw, 36px);
+  letter-spacing: -1.2px;
+  margin-bottom: 9px;
 }
 
 .subtitle {
-  color: #92929e;
+  color: var(--muted);
   font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero {
+  margin-bottom: 29px;
 }
 
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 13px;
+  margin-bottom: 17px;
 }
 
 .card {
-  background: #1b1c25;
-  border: 1px solid #2c2d39;
-  border-radius: 15px;
+  background: linear-gradient(145deg, #20202d, #181821);
+  border: 1px solid var(--border);
+  border-radius: 19px;
   padding: 19px;
-  margin-bottom: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 9px 28px #00000017;
+}
+
+.stat-card {
+  min-height: 125px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 14px;
 }
 
 .stat-label {
-  color: #9999a8;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .stat-number {
-  font-size: 29px;
-  font-weight: bold;
-  margin-top: 10px;
-  color: #b69aff;
+  font-size: 30px;
+  font-weight: 750;
+  margin-top: 5px;
+  letter-spacing: -1px;
+}
+
+.purple { color: var(--purple); }
+.green { color: #69d6a0; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
 }
 
 h2 {
   font-size: 17px;
-  margin-bottom: 17px;
+  font-weight: 700;
+}
+
+.section-tag {
+  color: var(--purple);
+  background: #a78bfa18;
+  border: 1px solid #a78bfa35;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #30303d;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8056e8, #c0a3ff);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-caption {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 input, textarea {
   width: 100%;
-  background: #11121a;
-  border: 1px solid #343543;
-  color: white;
-  padding: 13px;
-  border-radius: 10px;
-  outline: none;
+  background: #11111a;
+  border: 1px solid #363644;
+  color: var(--text);
+  padding: 14px;
+  border-radius: 12px;
   font-size: 14px;
-  margin-bottom: 10px;
+  outline: none;
+  margin-bottom: 11px;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #a78bfa18;
 }
 
 textarea {
-  min-height: 120px;
+  min-height: 145px;
   resize: vertical;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 button {
-  background: #9575e8;
-  color: white;
   border: none;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 14px;
   cursor: pointer;
+  font-family: inherit;
 }
 
-button:active {
-  opacity: 0.7;
+.add-button {
+  background: linear-gradient(135deg, #a78bfa, #8056e8);
+  color: white;
+  border-radius: 12px;
+  padding: 13px 17px;
+  font-weight: 650;
+  font-size: 13px;
+  box-shadow: 0 5px 18px #8056e833;
+}
+
+.add-button:active {
+  transform: scale(.98);
 }
 
 .task {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #30313b;
+  gap: 11px;
+  padding: 14px 0;
+  border-bottom: 1px solid #30303a;
+  animation: appear .2s ease;
+}
+
+.task:last-child { border-bottom: none; }
+
+.task input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--purple);
+  flex-shrink: 0;
 }
 
 .task span {
@@ -132,72 +260,169 @@ button:active {
 }
 
 .task.done span {
+  color: #747383;
   text-decoration: line-through;
-  color: #777783;
-}
-
-.task input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: #a78bfa;
 }
 
 .delete {
-  background: #38252d;
-  color: #ff9aab;
+  background: #402731;
+  color: #ff9aaf;
+  border-radius: 9px;
   padding: 8px 11px;
 }
 
-footer {
+.empty {
+  color: var(--muted);
+  font-size: 13px;
   text-align: center;
-  color: #696977;
-  font-size: 12px;
-  padding: 20px;
+  padding: 20px 5px;
 }
 
+.saved {
+  color: #69d6a0;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+footer {
+  color: #666575;
+  text-align: center;
+  font-size: 11px;
+  padding: 22px 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 520px);
+  display: flex;
+  justify-content: space-around;
+  padding: 11px 6px;
+  background: #24232ff0;
+  border: 1px solid #41404e;
+  border-radius: 19px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 35px #0008;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 10px;
+  min-width: 62px;
+}
+
+.nav-icon {
+  font-size: 20px;
+}
+
+.nav-item.active {
+  color: var(--purple);
+}
+
+section { scroll-margin-top: 20px; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 600px) {
+  body { padding-top: 38px; }
+  .card { padding: 23px; }
+}
 </style>
 </head>
 
 <body>
 <div class="container">
 
-<header>
-  <div class="logo">✦ MySpace</div>
-  <div class="date" id="date"></div>
-  <h1>Твой личный кабинет</h1>
-  <p class="subtitle">Всё важное в одном месте.</p>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    MySpace
+  </div>
+  <div class="profile">✧</div>
 </header>
 
+<div class="hero" id="home">
+  <div class="date" id="date"></div>
+  <h1>С возвращением! 👋</h1>
+  <p class="subtitle">Твоё пространство. Твои планы. Твой прогресс.</p>
+</div>
+
 <div class="stats">
-  <div class="card">
+  <div class="card stat-card">
+    <div class="stat-icon purple">◈</div>
     <div class="stat-label">Всего задач</div>
     <div class="stat-number" id="total">0</div>
   </div>
-  <div class="card">
+
+  <div class="card stat-card">
+    <div class="stat-icon green">✓</div>
     <div class="stat-label">Выполнено</div>
     <div class="stat-number" id="completed">0</div>
   </div>
 </div>
 
 <div class="card">
-  <h2>✓ Мои задачи</h2>
-  <input id="taskInput" placeholder="Например, изучить программирование">
-  <button onclick="addTask()">+ Добавить задачу</button>
-  <div id="taskList" style="margin-top:15px"></div>
+  <div class="section-heading">
+    <h2>Твой прогресс</h2>
+    <span class="section-tag" id="percent">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+  <div class="progress-caption" id="progressText">Всё начинается с первого шага</div>
 </div>
 
-<div class="card">
-  <h2>✎ Мои заметки</h2>
-  <textarea id="notes" placeholder="Запиши сюда свои мысли..."></textarea>
-  <p class="subtitle" id="saved">Заметки сохраняются автоматически</p>
-</div>
+<section class="card" id="tasks">
+  <div class="section-heading">
+    <h2>✓ Мои задачи</h2>
+    <span class="section-tag">Планы</span>
+  </div>
+
+  <input id="taskInput" placeholder="Что нужно сделать?">
+  <button class="add-button" onclick="addTask()">＋ Добавить задачу</button>
+  <div id="taskList" style="margin-top:13px"></div>
+</section>
+
+<section class="card" id="notes">
+  <div class="section-heading">
+    <h2>✎ Мои заметки</h2>
+    <span class="section-tag">Личное</span>
+  </div>
+  <textarea id="notesInput" placeholder="Записывай свои идеи, мысли и планы..."></textarea>
+  <div class="saved" id="saved">✓ Автоматическое сохранение включено</div>
+</section>
 
 <footer>
-  MySpace © 2026 · Твой личный цифровой мир
+  MySpace · Создано с нуля © 2026
 </footer>
 
 </div>
+
+<nav class="bottom-nav">
+  <a class="nav-item active" href="#home">
+    <span class="nav-icon">⌂</span>
+    Главная
+  </a>
+  <a class="nav-item" href="#tasks">
+    <span class="nav-icon">☷</span>
+    Задачи
+  </a>
+  <a class="nav-item" href="#notes">
+    <span class="nav-icon">✎</span>
+    Заметки
+  </a>
+</nav>
 
 <script>
 let tasks = JSON.parse(localStorage.getItem("myspace_tasks") || "[]");
@@ -213,11 +438,7 @@ function addTask() {
 
   if (!text) return;
 
-  tasks.push({
-    text: text,
-    done: false
-  });
-
+  tasks.push({text, done: false});
   input.value = "";
   saveTasks();
 }
@@ -235,6 +456,13 @@ function deleteTask(index) {
 function renderTasks() {
   const list = document.getElementById("taskList");
   list.innerHTML = "";
+
+  if (tasks.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Пока нет задач. Добавь свою первую!";
+    list.appendChild(empty);
+  }
 
   tasks.forEach((task, index) => {
     const item = document.createElement("div");
@@ -257,17 +485,31 @@ function renderTasks() {
     list.appendChild(item);
   });
 
+  const completed = tasks.filter(t => t.done).length;
+  const percent = tasks.length
+    ? Math.round(completed / tasks.length * 100)
+    : 0;
+
   document.getElementById("total").textContent = tasks.length;
-  document.getElementById("completed").textContent =
-    tasks.filter(t => t.done).length;
+  document.getElementById("completed").textContent = completed;
+  document.getElementById("percent").textContent = percent + "%";
+  document.getElementById("progress").style.width = percent + "%";
+
+  document.getElementById("progressText").textContent =
+    tasks.length ? completed + " из " + tasks.length + " задач выполнено"
+    : "Всё начинается с первого шага";
 }
 
-const notes = document.getElementById("notes");
-notes.value = localStorage.getItem("myspace_notes") || "";
+const notesInput = document.getElementById("notesInput");
+notesInput.value = localStorage.getItem("myspace_notes") || "";
 
-notes.addEventListener("input", () => {
-  localStorage.setItem("myspace_notes", notes.value);
+notesInput.addEventListener("input", () => {
+  localStorage.setItem("myspace_notes", notesInput.value);
   document.getElementById("saved").textContent = "✓ Сохранено";
+});
+
+document.getElementById("taskInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") addTask();
 });
 
 document.getElementById("date").textContent =
@@ -277,6 +519,15 @@ document.getElementById("date").textContent =
     month: "long",
     year: "numeric"
   });
+
+document.querySelectorAll(".nav-item").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(item =>
+      item.classList.remove("active")
+    );
+    link.classList.add("active");
+  });
+});
 
 renderTasks();
 </script>
