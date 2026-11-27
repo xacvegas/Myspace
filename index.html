@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
+<title>MySpace — Мой кабинет</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #101116;
+  color: #f3f3f7;
+  font-family: Arial, sans-serif;
+  padding: 24px 18px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  margin-bottom: 30px;
+}
+
+.logo {
+  color: #a78bfa;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.date {
+  color: #92929e;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #92929e;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #1b1c25;
+  border: 1px solid #2c2d39;
+  border-radius: 15px;
+  padding: 19px;
+  margin-bottom: 16px;
+}
+
+.stat-label {
+  color: #9999a8;
+  font-size: 13px;
+}
+
+.stat-number {
+  font-size: 29px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #b69aff;
+}
+
+h2 {
+  font-size: 17px;
+  margin-bottom: 17px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #11121a;
+  border: 1px solid #343543;
+  color: white;
+  padding: 13px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+button {
+  background: #9575e8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #30313b;
+}
+
+.task span {
+  flex: 1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: #777783;
+}
+
+.task input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #a78bfa;
+}
+
+.delete {
+  background: #38252d;
+  color: #ff9aab;
+  padding: 8px 11px;
+}
+
+footer {
+  text-align: center;
+  color: #696977;
+  font-size: 12px;
+  padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">✦ MySpace</div>
+  <div class="date" id="date"></div>
+  <h1>Твой личный кабинет</h1>
+  <p class="subtitle">Всё важное в одном месте.</p>
+</header>
+
+<div class="stats">
+  <div class="card">
+    <div class="stat-label">Всего задач</div>
+    <div class="stat-number" id="total">0</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Выполнено</div>
+    <div class="stat-number" id="completed">0</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>✓ Мои задачи</h2>
+  <input id="taskInput" placeholder="Например, изучить программирование">
+  <button onclick="addTask()">+ Добавить задачу</button>
+  <div id="taskList" style="margin-top:15px"></div>
+</div>
+
+<div class="card">
+  <h2>✎ Мои заметки</h2>
+  <textarea id="notes" placeholder="Запиши сюда свои мысли..."></textarea>
+  <p class="subtitle" id="saved">Заметки сохраняются автоматически</p>
+</div>
+
+<footer>
+  MySpace © 2026 · Твой личный цифровой мир
+</footer>
+
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("myspace_tasks") || "[]");
+
+function saveTasks() {
+  localStorage.setItem("myspace_tasks", JSON.stringify(tasks));
+  renderTasks();
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  tasks.push({
+    text: text,
+    done: false
+  });
+
+  input.value = "";
+  saveTasks();
+}
+
+function toggleTask(index) {
+  tasks[index].done = !tasks[index].done;
+  saveTasks();
+}
+
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  saveTasks();
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const item = document.createElement("div");
+    item.className = "task" + (task.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    checkbox.onchange = () => toggleTask(index);
+
+    const span = document.createElement("span");
+    span.textContent = task.text;
+
+    const button = document.createElement("button");
+    button.className = "delete";
+    button.textContent = "✕";
+    button.onclick = () => deleteTask(index);
+
+    item.append(checkbox, span, button);
+    list.appendChild(item);
+  });
+
+  document.getElementById("total").textContent = tasks.length;
+  document.getElementById("completed").textContent =
+    tasks.filter(t => t.done).length;
+}
+
+const notes = document.getElementById("notes");
+notes.value = localStorage.getItem("myspace_notes") || "";
+
+notes.addEventListener("input", () => {
+  localStorage.setItem("myspace_notes", notes.value);
+  document.getElementById("saved").textContent = "✓ Сохранено";
+});
+
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("ru-RU", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+renderTasks();
+</script>
+</body>
+</html>
